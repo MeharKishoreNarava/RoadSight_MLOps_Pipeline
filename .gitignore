@@ -1,0 +1,13 @@
+﻿.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+mlflow.db*
+mlartifacts/
+mra_reflectivity_audit.csv
+mlops/model_manifest.json
+mlops/lineage_events.jsonl
+best.pt
+*.pt
+*.onnx
