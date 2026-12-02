@@ -24,7 +24,9 @@ jobs:
           pip install pytest pyyaml
 
       - name: Run unit tests for MLOps gates and drift logic
-        run: pytest -v
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -v
 
       - name: Validate docker-compose.yml syntax
         run: docker compose config --quiet
