@@ -1,0 +1,20 @@
+groups:
+  - name: roadsight_reflectivity_alerts
+    rules:
+      - alert: NonReflectiveSignsDetected
+        expr: roadsight_non_reflective_signs_total > 0
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Non-reflective traffic sign detected"
+          description: "One or more non-reflective signs have been logged by RoadSight AI."
+
+      - alert: LowRoadSignLuminance
+        expr: roadsight_mean_roi_luminance > 0 and roadsight_mean_roi_luminance < 60
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Low traffic sign ROI luminance"
+          description: "Mean ROI luminance dropped below 60.0."

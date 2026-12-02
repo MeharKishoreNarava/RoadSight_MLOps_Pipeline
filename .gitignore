@@ -11,3 +11,5 @@ mlops/lineage_events.jsonl
 best.pt
 *.pt
 *.onnx
+
+mlruns/
